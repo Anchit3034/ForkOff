@@ -100,7 +100,7 @@ void printer_echo(char* input){
 	putchar('\n');
 }
 
-void file_redir(char *filename,char *input, TAG_OP type,TAG_OP err_flag){
+void file_redir(char *filename,char *input, TAG_OP type,TAG_OP err_flag,int cmd_num){
 	
 	int saved_std;
 	int used_std;
@@ -137,7 +137,11 @@ void file_redir(char *filename,char *input, TAG_OP type,TAG_OP err_flag){
 	}
 
 	close(fd);
-	printer_echo(input);
+	if(cmd_num==0) printer_echo(input);
+	else{
+		char *str=strtok(input," ");
+		handle_type(str);
+	}
 
 
 	fflush(stdout);
@@ -160,7 +164,7 @@ void redir_signal(char **redir_ptr,char *file_name,TAG_OP *type,TAG_OP *err_flag
 
 }
 
-bool redir_checker(char *input){
+bool redir_checker(char *input, int command_num){ //0=echo 1= type
 	char *redirect_ptr = strchr(input,'>');
 	if(redirect_ptr!=NULL){
 
@@ -179,28 +183,13 @@ bool redir_checker(char *input){
 
 			redir_signal(&redirect_ptr,table[i],&type,&err_flag);
 			trim_space(table[i]);
-			file_redir(table[i++],input,type,err_flag);
+			file_redir(table[i++],input,type,err_flag,command_num);
 			
 		}
 		return true;
 	}
 	return false;
 }
-
-// refactoring##
-/*void print_echo(char *input){
-
-
-	if(redir_checker(input));
-	else{
-		printer_echo(input);
-
-	}
-	return;
-		
-	
-
-}*/
 
 
 

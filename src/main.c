@@ -35,18 +35,19 @@ __NO_INPUT__:
 			case ex_it:
 				goto __EXIT_SHELL__;
 			case echo:
-				if(redir_checker(command+5));
+				if(redir_checker(command+5,0));
 				else printer_echo(command+5);
 
 				//print_echo(command+5);
 
 				break;
 			case pwd:
-
 				curr_work_dir(PWD,NULL);
 				break;
 			case type:
-				handle_type(command+5);
+				if(redir_checker(command+5,2));
+				else handle_type(command+5);
+
 
 				break;
 			case cd:
