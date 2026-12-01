@@ -15,7 +15,10 @@ size_t size_of_command(char *cmd){
 }
 
 int main(void){
-	history histo={1024,-1,(char**)malloc(histo.size*1024)};
+	history histo;
+	histo.size=1024;
+	histo.top=-1;
+	histo.hist=(char**)malloc(1024*sizeof(char*));
 
 	setbuf(stdout,NULL);
 	
@@ -35,12 +38,12 @@ __NO_INPUT__:
 		
 
 		if(command[0]=='\n') goto __NO_INPUT__;
+		histo.top++;
+		//memmem(histo.hist[histo.top],1024,command,size_of_command(command));
+				//printf("\n%s\n",histo.hist[histo.top]);
 
 		command[strcspn(command,"\n")]='\0';
-		histo.top++;
-		memmem(histo.hist[histo.top],1024,command,size_of_command(command));
-		//histo.hist[histo.top]=command;
-		
+		histo.hist[histo.top]=strdup(command);
 		COMMAND cmd = command_to_emun(command);
 		switch(cmd){
 			case ex_it:
@@ -68,7 +71,7 @@ __NO_INPUT__:
 				else printf("cd: %s: No such file or directory\n",s);
 				break;
 			case hist_ory:
-				for(int i=0;i<histo.top;i++){
+				for(int i=0;i<=histo.top;i++){
 					printf("%d %s\n",i,histo.hist[i]);
 				}
 				break;
