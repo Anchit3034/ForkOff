@@ -85,6 +85,10 @@ __NO_INPUT__:
 			
 	}
 __EXIT_SHELL__:
+	for(int i=0;i<=histo.top;i++){
+		free(histo.hist[i]);
+	}
+
 	free(histo.hist);
 	return 0;
 }
