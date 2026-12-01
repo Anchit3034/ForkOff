@@ -5,6 +5,14 @@
 #include "./../Include/buildins.h"
 char buffer[MAX_BUFFER_LENGTH];
 
+size_t size_of_command(char *cmd){
+	int i=0;
+	while(cmd[i]!='\0'){
+		i++;
+	}
+	i++;
+	return (size_t)(i);
+}
 
 int main(void){
 	history histo={1024,-1,(char**)malloc(histo.size*1024)};
@@ -24,12 +32,13 @@ __NO_INPUT__:
 		if(fgets(command,sizeof(command),stdin)==NULL) goto __EXIT_SHELL__;
 
 
-
+		
 
 		if(command[0]=='\n') goto __NO_INPUT__;
 
 		command[strcspn(command,"\n")]='\0';
 		histo.top++;
+		memmem(histo.hist[histo.top],1024,command,size_of_command(command));
 		//histo.hist[histo.top]=command;
 		
 		COMMAND cmd = command_to_emun(command);
