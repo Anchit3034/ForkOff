@@ -10,6 +10,7 @@ COMMAND command_to_emun(char *str){
 	if(strncmp(str,"cd ",3)==0) return cd;
 	if(strncmp(str,"type ",5)==0) return type;
 	if(strncmp(str,"pwd",3)==0) return pwd;
+	if(strncmp(str,"history",7)==0) return hist_ory;
 	return de_fault;
 }
 

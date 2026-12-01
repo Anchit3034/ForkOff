@@ -17,12 +17,19 @@
 #define MAX_DIR_LENGTH 128
 extern char buffer[MAX_BUFFER_LENGTH];
 
+typedef struct{
+	int size;
+	int top;
+	char **hist;
+}history;
+
 typedef enum{
 	echo=0,
 	ex_it,
 	cd,
 	pwd,
 	type,
+	hist_ory,
 	de_fault
 }COMMAND;
 

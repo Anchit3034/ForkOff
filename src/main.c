@@ -7,7 +7,7 @@ char buffer[MAX_BUFFER_LENGTH];
 
 
 int main(void){
-
+	history histo={1024,-1,(char**)malloc(histo.size*1024)};
 
 	setbuf(stdout,NULL);
 	
@@ -29,6 +29,8 @@ __NO_INPUT__:
 		if(command[0]=='\n') goto __NO_INPUT__;
 
 		command[strcspn(command,"\n")]='\0';
+		histo.top++;
+		//histo.hist[histo.top]=command;
 		
 		COMMAND cmd = command_to_emun(command);
 		switch(cmd){
@@ -56,6 +58,11 @@ __NO_INPUT__:
 				if(chdir(s)==0);
 				else printf("cd: %s: No such file or directory\n",s);
 				break;
+			case hist_ory:
+				for(int i=0;i<histo.top;i++){
+					printf("%d %s\n",i,histo.hist[i]);
+				}
+				break;
 			default:
 				command_runner(command);
 
@@ -66,5 +73,6 @@ __NO_INPUT__:
 			
 	}
 __EXIT_SHELL__:
+	free(histo.hist);
 	return 0;
 }
