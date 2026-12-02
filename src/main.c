@@ -18,7 +18,7 @@ int main(void){
 	history histo;
 	histo.size=1024;
 	histo.top=-1;
-	histo.hist=(char**)malloc(1024*sizeof(char*));
+	histo.hist=(char**)malloc(histo.size*sizeof(char*));
 
 	setbuf(stdout,NULL);
 	
@@ -43,7 +43,13 @@ __NO_INPUT__:
 				//printf("\n%s\n",histo.hist[histo.top]);
 
 		command[strcspn(command,"\n")]='\0';
+
+		//sprintf(histo.hist[histo.top],"%s",command);
+
 		histo.hist[histo.top]=strdup(command);
+
+
+
 		COMMAND cmd = command_to_emun(command);
 		switch(cmd){
 			case ex_it:
