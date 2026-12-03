@@ -1,7 +1,6 @@
 #ifndef INCLUDE_H
 #define INCLUDE_H
 
-#define _GNU_SOURCE         /* See feature_test_macros(7) */
 #include <string.h>
 #include<stdio.h>
 #include<stdlib.h>
