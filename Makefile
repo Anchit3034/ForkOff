@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -pedantic -std=c2x
 
 
 ifeq ($(DEBUG),1)
-	NEED = ForkOff clean Valgrind_check
+	NEED = ForkOff clean Valgrind_check Val_cleam
 else
 	NEED = ForkOff clean execute
 
@@ -30,12 +30,13 @@ parser.o : ./src/parser.c ./Include/parser.h ./Include/includes.h
 clean:
 	rm -f *.o
 	rm -f ./Include/*.gch
-
+	
 execute :
 	./ForkOff
 
 Valgrind_check:
 	valgrind --leak-check=full --show-leak-kinds=all ./ForkOff
 
-
+Val_clean:
+	rm -f vg*
 
