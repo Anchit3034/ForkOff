@@ -5,15 +5,6 @@
 #include "./../Include/buildins.h"
 char buffer[MAX_BUFFER_LENGTH];
 
-size_t size_of_command(char *cmd){
-	int i=0;
-	while(cmd[i]!='\0'){
-		i++;
-	}
-	i++;
-	return (size_t)(i);
-}
-
 int main(void){
 	history histo;
 	histo.size=1024;
