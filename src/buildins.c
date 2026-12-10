@@ -5,13 +5,14 @@
 
 
 COMMAND command_to_emun(char *str){
+	
 	if(strncmp(str,"echo ",5)==0) return echo;
-	if(strncmp(str,"exit",4)==0) return ex_it;
-	if(strncmp(str,"cd ",3)==0) return cd;
-	if(strncmp(str,"type ",5)==0) return type;
-	if(strncmp(str,"pwd",3)==0) return pwd;
-	if(strncmp(str,"history",7)==0) return hist_ory;
-	return de_fault;
+	else if(strncmp(str,"exit",4)==0) return ex_it;
+	else if(strncmp(str,"cd ",3)==0) return cd;
+	else if(strncmp(str,"type ",5)==0) return type;
+	else if(strncmp(str,"pwd",3)==0) return pwd;
+	else if(strncmp(str,"history",7)==0) return hist_ory;
+	else return de_fault;
 }
 
 QUOTING quote_to_enum(char str){
