@@ -73,7 +73,11 @@ __NO_INPUT__:
 				}
 				break;
 			default:
-				command_runner(command);
+				if(strchr(command,'|')!=NULL){
+					system(command);
+				}
+				else
+					command_runner(command);
 
 				break;
 		}
