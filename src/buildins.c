@@ -60,12 +60,38 @@ void printer_echo(char* input){
 	int count=0;
 	bool is_double_quotes=false;
 	bool is_backslash=false;
+	bool env_variable=false;
+	int env_count=-1;
+	char env_variable_name[25];
 	
 	for(int i=0;input[i]!='\0' && input[i]!='>';i++){
 		char curr=input[i];
+		if(curr=='$'){
+			env_variable=true;
+			env_count=0;
+
+			continue; 
+		}
+		
+		if((curr==' ' || curr=='\0') && env_variable){
+			env_variable_name[env_count++]='\0';
+			char *var = getenv(env_variable_name);
+			printf("%s ",var);
+			env_variable=false;
+			env_count=-1;
+			
+			continue;
+		}
+		if(env_variable){
+			env_variable_name[env_count++]=curr;
+			continue;
+		}
+
+
 		if((input[i]=='1' || input[i]=='2') && input[i+1]=='>'){
 			break;
 		}
+		
 
 		if((is_single_quotes && curr!='\'') || (is_double_quotes && curr!='\"') || (is_backslash )){
 			putchar(curr);
