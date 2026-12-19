@@ -40,7 +40,12 @@ __NO_INPUT__:
 		histo.hist[histo.top]=strdup(command);
 
 
+		if(strchr(command,'=')){
+			system(command);
+			goto __NO_INPUT__;
 
+
+		}
 		COMMAND cmd = command_to_emun(command);
 		switch(cmd){
 			case ex_it:
