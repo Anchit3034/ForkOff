@@ -1,5 +1,5 @@
 DEBUG ?= 0
-CFLAGS = -Wall -Wextra -pedantic -std=c2x 
+CFLAGS = -Wall -Wextra -pedantic -std=gnu23 
 
 
 ifeq ($(DEBUG),1)

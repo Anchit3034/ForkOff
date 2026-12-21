@@ -7,6 +7,7 @@
 #include<unistd.h>
 #include<sys/wait.h>
 #include<stdint.h>
+#include<stdbool.h>
 #include<fcntl.h>
 #include<signal.h>
 #include<ctype.h>

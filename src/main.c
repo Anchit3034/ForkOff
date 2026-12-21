@@ -30,21 +30,28 @@ __NO_INPUT__:
 
 		if(command[0]=='\n') goto __NO_INPUT__;
 		histo.top++;
-		//memmem(histo.hist[histo.top],1024,command,size_of_command(command));
-				//printf("\n%s\n",histo.hist[histo.top]);
 
 		command[strcspn(command,"\n")]='\0';
 
-		//sprintf(histo.hist[histo.top],"%s",command);
 
 		histo.hist[histo.top]=strdup(command);
 
+		char *check=strchr(command,'=');
+		if(check){
+			char name[15];
+			char value[15];
+			for(int i=0;command[i] != '=';i++){
+				name[i]=command[i];
+			}
+			for(char *c=check;*c!='\0';c++){
+				static int j=0;
+				value[j++]=*c;
+			}
+			if(setenv(name,value,1)!=0){
+				perror("setenv fails");
+			}
 
-		if(strchr(command,'=')){
-			system(command);
 			goto __NO_INPUT__;
-
-
 		}
 		COMMAND cmd = command_to_emun(command);
 		switch(cmd){
