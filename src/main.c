@@ -6,10 +6,20 @@
 char buffer[MAX_BUFFER_LENGTH];
 
 int main(void){
+	//History
 	history histo;
 	histo.size=1024;
 	histo.top=-1;
 	histo.hist=(char**)malloc(histo.size*sizeof(char*));
+	//Environment
+	env_variable env;
+	env.size = 1024;
+	env.top=-1;
+	env.env_name=(char**)malloc(env.size*sizeof(char*));
+	env.env_value=(char**)malloc(env.size*sizeof(char*));
+	//
+	//
+
 
 	setbuf(stdout,NULL);
 	
@@ -43,14 +53,11 @@ __NO_INPUT__:
 			for(int i=0;command[i] != '=';i++){
 				name[i]=command[i];
 			}
-			for(char *c=check;*c!='\0';c++){
+			for(char *(c)=check+1;*c!='\0';c++){
 				static int j=0;
 				value[j++]=*c;
 			}
-			if(setenv(name,value,1)!=0){
-				perror("setenv fails");
-			}
-
+			
 			goto __NO_INPUT__;
 		}
 		COMMAND cmd = command_to_emun(command);
