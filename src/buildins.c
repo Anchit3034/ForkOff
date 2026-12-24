@@ -73,10 +73,14 @@ void printer_echo(char* input){
 			continue; 
 		}
 		
-		if((curr==' ' || curr=='\0') && env_variable){
+		if((curr==' ' || curr=='=') && env_variable){
 			env_variable_name[env_count++]='\0';
-			char *var = getenv(env_variable_name);
-			printf("%s ",var);
+			//for loop here
+			//
+			//
+			//
+			//
+			//
 			env_variable=false;
 			env_count=-1;
 			
