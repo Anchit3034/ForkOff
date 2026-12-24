@@ -4,16 +4,16 @@
 #include "./../Include/executor.h"
 #include "./../Include/buildins.h"
 char buffer[MAX_BUFFER_LENGTH];
+history histo;
+env_variable env;
 
 int main(void){
 	//History
-	history histo;
 	histo.size=1024;
 	histo.top=-1;
 	histo.hist=(char**)malloc(histo.size*sizeof(char*));
 	//Environment
-	env_variable env;
-	env.size = 1024;
+	env.size = 100;
 	env.top=-1;
 	env.env_name=(char**)malloc(env.size*sizeof(char*));
 	env.env_value=(char**)malloc(env.size*sizeof(char*));
@@ -55,12 +55,12 @@ __NO_INPUT__:
 			for(i=0;command[i] != '=';i++){
 				name[i]=command[i];
 			}
-			name[i++]='\0';
+			name[i]='\0';
 			i=0;
 			for(char *(c)=check+1;*c!='\0';c++){
 				value[i++]=*c;
 			}
-			value[i++]='\0';
+			value[i]='\0';
 			env.env_name[env.top]=strdup(name);
 			env.env_value[env.top]=strdup(value);
 			
@@ -111,14 +111,17 @@ __NO_INPUT__:
 			
 	}
 __EXIT_SHELL__:
-	for(int i=0;i<=histo.top;i++){
+	for(int i=0;i<histo.top;i++){
 		free(histo.hist[i]);
 	}
-	for(int i=0;i<=env.top;i++){
-		free(env.env_name[i]);
-		free(env.env_value[i]);
+	for(int i=0;i<env.top;i++){
+		if(!env.env_name[i]) free(env.env_name[i]);
+		if(!env.env_value[i]) free(env.env_value[i]);
+	
 	}
 
+	free(env.env_value);
+	free(env.env_name);
 	free(histo.hist);
 	return 0;
 }

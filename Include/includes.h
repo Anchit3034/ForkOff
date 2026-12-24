@@ -22,13 +22,18 @@ typedef struct{
 	int top;
 	char **hist;
 }history;
+
+extern history histo;
+
 typedef struct{
 	int size;
 	int top;
 	char **env_name;
 	char **env_value;
 }env_variable;
-	
+
+extern env_variable env;
+
 typedef enum{
 	echo=0,
 	ex_it,

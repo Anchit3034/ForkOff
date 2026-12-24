@@ -81,8 +81,15 @@ void printer_echo(char* input){
 			//
 			//
 			//
+			for(int i=0;i<env.top;i++){
+				if(strcmp(env_variable_name,env.env_name[i])==0){
+					printf("%s ",env.env_value[i]);
+					break;
+				}
+			}
 			env_variable=false;
 			env_count=-1;
+			//printf("(null)");
 			
 			continue;
 		}
