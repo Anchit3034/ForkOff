@@ -6,6 +6,7 @@
 char buffer[MAX_BUFFER_LENGTH];
 history histo;
 env_variable env;
+char **environ;
 
 int main(void){
 	//History
@@ -13,10 +14,10 @@ int main(void){
 	histo.top=-1;
 	histo.hist=(char**)malloc(histo.size*sizeof(char*));
 	//Environment
-	env.size = 100;
-	env.top=-1;
-	env.env_name=(char**)malloc(env.size*sizeof(char*));
-	env.env_value=(char**)malloc(env.size*sizeof(char*));
+	//env.size = 100;
+	//env.top=-1;
+	//env.env_name=(char**)malloc(env.size*sizeof(char*));
+	//env.env_value=(char**)malloc(env.size*sizeof(char*));
 	//
 	//
 
@@ -48,22 +49,25 @@ __NO_INPUT__:
 
 		char *check=strchr(command,'=');
 		if(check){
-			env.top++;
-			char name[15];
-			char value[15];
+			putenv(command);
+			/*env.top++;
+			char name[25];
+			char value[25];
 			int i;
+
 			for(i=0;command[i] != '=';i++){
 				name[i]=command[i];
 			}
 			name[i]='\0';
 			i=0;
+			//value = check+1;
 			for(char *(c)=check+1;*c!='\0';c++){
 				value[i++]=*c;
 			}
 			value[i]='\0';
 			env.env_name[env.top]=strdup(name);
 			env.env_value[env.top]=strdup(value);
-			
+			*/
 			goto __NO_INPUT__;
 		}
 		COMMAND cmd = command_to_emun(command);

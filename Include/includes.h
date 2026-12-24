@@ -16,6 +16,7 @@
 #define MAX_BUFFER_LENGTH 512
 #define MAX_DIR_LENGTH 128
 extern char buffer[MAX_BUFFER_LENGTH];
+extern char **environ;
 
 typedef struct{
 	int size;
