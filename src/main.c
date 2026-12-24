@@ -48,15 +48,21 @@ __NO_INPUT__:
 
 		char *check=strchr(command,'=');
 		if(check){
+			env.top++;
 			char name[15];
 			char value[15];
-			for(int i=0;command[i] != '=';i++){
+			int i;
+			for(i=0;command[i] != '=';i++){
 				name[i]=command[i];
 			}
+			name[i++]='\0';
+			i=0;
 			for(char *(c)=check+1;*c!='\0';c++){
-				static int j=0;
-				value[j++]=*c;
+				value[i++]=*c;
 			}
+			value[i++]='\0';
+			env.env_name[env.top]=strdup(name);
+			env.env_value[env.top]=strdup(value);
 			
 			goto __NO_INPUT__;
 		}
@@ -107,6 +113,10 @@ __NO_INPUT__:
 __EXIT_SHELL__:
 	for(int i=0;i<=histo.top;i++){
 		free(histo.hist[i]);
+	}
+	for(int i=0;i<=env.top;i++){
+		free(env.env_name[i]);
+		free(env.env_value[i]);
 	}
 
 	free(histo.hist);
