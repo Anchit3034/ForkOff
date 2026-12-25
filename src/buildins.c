@@ -75,12 +75,13 @@ void printer_echo(char* input){
 		}
 		
 		if((curr==' ' || curr=='\0') && env_variable){
-			for(char **envir=environ;*envir!=NULL;envir++){
+			/*for(char **envir=environ;*envir!=NULL;envir++){
 				if(strncmp(env_variable_name,*envir,strlen(env_variable_name))){
 					printf("%s\n",*envir);
 				}
-			}
-			/*printf("env size: %zu  ",strlen(env_variable_name));
+			}*/
+
+			//printf("env size: %zu  ",strlen(env_variable_name));
 
 			//for loop here
 			//
@@ -89,12 +90,12 @@ void printer_echo(char* input){
 			//
 			//
 			for(int i=0;i<env.top;i++){
-				//if(strcmp(env_variable_name,env.env_name[i])==0){
-				//	printf("%s ",env.env_value[i]);
-				//	break;
-				printf("%s size of %zu",env.env_name[i],strlen(env.env_name[i]));
+				if(strcmp(env_variable_name,env.env_name[i])==0){
+					printf("%s ",env.env_value[i]);
+					break;
+				}
 			}
-			*/
+			
 			//printf("%s ",getenv(env_variable_name));
 			env_variable=false;
 			env_count=-1;
