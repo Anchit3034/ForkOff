@@ -37,7 +37,6 @@ extern env_variable env;
 
 typedef enum{
 	echo=0,
-	ex_it,
 	cd,
 	pwd,
 	type,

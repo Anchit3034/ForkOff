@@ -7,7 +7,6 @@
 COMMAND command_to_emun(char *str){
 	
 	if(strncmp(str,"echo ",5)==0) return echo;
-	else if(strncmp(str,"exit",4)==0) return ex_it;
 	else if(strncmp(str,"cd ",3)==0) return cd;
 	else if(strncmp(str,"type ",5)==0) return type;
 	else if(strncmp(str,"pwd",3)==0) return pwd;
@@ -90,8 +89,10 @@ void printer_echo(char* input){
 			//
 			//
 			for(int i=0;i<env.top;i++){
+				printf("Searching %d out of %d",i, env.top);
 				if(strcmp(env_variable_name,env.env_name[i])==0){
-					printf("%s ",env.env_value[i]);
+				//	printf("Searching %d out of %d",i, env.top);
+					printf("%s \n",env.env_value[i]);
 					break;
 				}
 			}

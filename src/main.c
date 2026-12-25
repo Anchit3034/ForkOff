@@ -40,12 +40,13 @@ __NO_INPUT__:
 		
 
 		if(command[0]=='\n') goto __NO_INPUT__;
+		if(strncmp(command,"exit",4)==0) goto __EXIT_SHELL__;
 		histo.top++;
 
 		command[strcspn(command,"\n")]='\0';
 
 
-		histo.hist[histo.top]=strdup(command);
+		histo.hist[histo.top]=strndup(command,strlen(command));
 
 		char *check=strchr(command,'=');
 		if(check){
@@ -67,15 +68,13 @@ __NO_INPUT__:
 				value[j]=command[i];
 			}
 			value[j]='\0';
-			env.env_name[env.top]=strdup(name);
-			env.env_value[env.top]=strdup(value);
+			env.env_name[env.top]=strndup(name,strlen(name));
+			env.env_value[env.top]=strndup(value,strlen(value));
 			//printf("Name length : %zu and value: %zu \n",strlen(name),strlen(value));
 			goto __NO_INPUT__;
 		}
 		COMMAND cmd = command_to_emun(command);
 		switch(cmd){
-			case ex_it:
-				goto __EXIT_SHELL__;
 			case echo:
 				if(redir_checker(command+5,0));
 				else printer_echo(command+5);
@@ -117,12 +116,12 @@ __NO_INPUT__:
 			
 	}
 __EXIT_SHELL__:
-	for(int i=0;i<histo.top;i++){
+	for(int i=0;i<=histo.top;i++){
 		free(histo.hist[i]);
 	}
 	for(int i=0;i<env.top;i++){
-		if(!env.env_name[i]) free(env.env_name[i]);
-		if(!env.env_value[i]) free(env.env_value[i]);
+		if(env.env_name[i]!=NULL) free(env.env_name[i]);
+		if(env.env_value[i]!=NULL) free(env.env_value[i]);
 	
 	}
 
