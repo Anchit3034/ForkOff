@@ -72,8 +72,9 @@ void printer_echo(char* input){
 
 			continue; 
 		}
-		
-		if((curr==' ' || curr=='\0') && env_variable){
+		//i will figure out the lone printing logic later
+
+		if((curr==' ') && env_variable){
 			/*for(char **envir=environ;*envir!=NULL;envir++){
 				if(strncmp(env_variable_name,*envir,strlen(env_variable_name))){
 					printf("%s\n",*envir);
@@ -88,11 +89,13 @@ void printer_echo(char* input){
 			//
 			//
 			//
-			for(int i=0;i<env.top;i++){
-				printf("Searching %d out of %d",i, env.top);
-				if(strcmp(env_variable_name,env.env_name[i])==0){
+			env_variable_name[env_count++]='\0';
+
+			//printf("%s length %zu",env_variable_name,strlen(env_variable_name));
+			for(int j=0;j<=env_count;j++){
+				if(strcmp(env_variable_name,env.env_name[j])==0){
 				//	printf("Searching %d out of %d",i, env.top);
-					printf("%s \n",env.env_value[i]);
+					printf("%s \n",env.env_value[j]);
 					break;
 				}
 			}
@@ -105,7 +108,10 @@ void printer_echo(char* input){
 			continue;
 		}
 		if(env_variable){
-			env_variable_name[env_count++]=curr;
+			env_variable_name[env_count]=curr;
+			//putchar(env_variable_name[env_count]);
+			env_count++;
+
 			continue;
 		}
 

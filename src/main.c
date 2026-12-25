@@ -52,8 +52,8 @@ __NO_INPUT__:
 		if(check){
 			//putenv(command);
 			env.top++;
-			char name[25];
-			char value[25];
+			char name[1024];
+			char value[1024];
 			int i=0;
 			int j=0;
 
@@ -68,6 +68,8 @@ __NO_INPUT__:
 				value[j]=command[i];
 			}
 			value[j]='\0';
+			//printf("%s ",value);
+
 			env.env_name[env.top]=strndup(name,strlen(name));
 			env.env_value[env.top]=strndup(value,strlen(value));
 			//printf("Name length : %zu and value: %zu \n",strlen(name),strlen(value));
@@ -119,7 +121,7 @@ __EXIT_SHELL__:
 	for(int i=0;i<=histo.top;i++){
 		free(histo.hist[i]);
 	}
-	for(int i=0;i<env.top;i++){
+	for(int i=0;i<=env.top;i++){
 		if(env.env_name[i]!=NULL) free(env.env_name[i]);
 		if(env.env_value[i]!=NULL) free(env.env_value[i]);
 	
