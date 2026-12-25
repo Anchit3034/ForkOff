@@ -52,8 +52,8 @@ __NO_INPUT__:
 		if(check){
 			//putenv(command);
 			env.top++;
-			char name[1024];
-			char value[1024];
+			char name[25];
+			char value[25];
 			int i=0;
 			int j=0;
 
