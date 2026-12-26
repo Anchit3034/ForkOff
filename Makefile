@@ -3,7 +3,7 @@ CFLAGS = -Wall -Wextra -pedantic -std=gnu23
 
 
 ifeq ($(DEBUG),1)
-	NEED = ForkOff clean Valgrind_check Val_cleam
+	NEED = ForkOff clean Valgrind_check Val_clean
 else
 	NEED = ForkOff clean execute
 
